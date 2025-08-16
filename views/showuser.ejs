@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Table</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6fc;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .table-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #4CAF50;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+      transition: 0.3s;
+    }
+
+    button {
+      background: #4CAF50;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 3px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+    }
+
+    form {
+      display: inline-block;
+    }
+
+    /* Delete button in red */
+    form[action^="/delete"] button {
+      background: #e74c3c;
+    }
+    form[action^="/delete"] button:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Id</th>
+        <th>Email</th>
+        <th>Username</th>
+        <th>Actions</th>
+      </tr>
+      <% user.forEach((users, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= users.id %></td>
+          <td><%= users.email %></td>
+          <td><%= users.username %></td>
+          <td>
+            <form method="GET" action="/user/<%= users.id %>/edit">
+              <button>Edit Username</button>
+            </form>
+            <form method="GET" action="/delete/<%= users.id %>">
+              <button>Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete User</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6fc;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .delete-container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #e74c3c;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #555;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #e74c3c;
+      outline: none;
+      box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #c0392b;
+      transform: translateY(-2px);
+    }
+
+    .cancel-btn {
+      flex: 1;
+      display: inline-block;
+      background: #bdc3c7;
+      color: #333;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      text-align: center;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .cancel-btn:hover {
+      background: #95a5a6;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="delete-container">
+    <h1>Delete User</h1>
+    <p>Are you sure you want to delete user <b><%= user.username %></b>?</p>
+
+    <form action="/delete/<%= user.id %>" method="POST">
+      <label>Enter Password to Confirm:</label>
+      <input type="password" name="password" required>
+
+      <div class="actions">
+        <button type="submit">Confirm Delete</button>
+        <a href="/user" class="cancel-btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
